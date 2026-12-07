@@ -82,7 +82,7 @@ add the following to your `conf/local.conf`
 <!--AUTOVERSION: "delta-docker-compose-%"/mender-delta-container-modules-->
 ```
 LICENSE_FLAGS_ACCEPTED:append = " commercial_mender-yocto-layer-license"
-SRC_URI:pn-mender-delta-container-modules = "file://${HOME}/delta-docker-compose-1.0.0.tar.xz"
+SRC_URI:pn-mender-delta-container-modules = "file://${HOME}/delta-docker-compose-1.0.1.tar.xz"
 ```
 
 and use
