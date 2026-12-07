@@ -79,7 +79,7 @@ bitbake-layers add-layer ../sources/meta-mender/meta-mender-commercial
 
 add the following to your `conf/local.conf`
 
-<!--AUTOVERSION: "delta-docker-compose-%"/mender-delta-docker-compose-->
+<!--AUTOVERSION: "delta-docker-compose-%"/mender-delta-container-modules-->
 ```
 LICENSE_FLAGS_ACCEPTED:append = " commercial_mender-yocto-layer-license"
 SRC_URI:pn-mender-delta-container-modules = "file://${HOME}/delta-docker-compose-1.0.0.tar.xz"
