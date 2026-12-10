@@ -47,7 +47,6 @@ The last command will not terminate, but will wait for you to execute commands f
 ```
 ssh -p 8822 root@${IP_ADDRESS} cat /data/mender/dump > rootfs.ext4
 mender-artifact write rootfs-image \
-    -f ssh://"${USER}@${IP_ADDRESS}" \
     -c "${DEVICE_TYPE}" \
     -n system-v1 \
     -o system-v1.mender \
@@ -178,13 +177,11 @@ To stop it use Ctrl+C.
 The Mender Client can not connect to the server, typically the first time it tries, and emits messages like the following to the `mender-authd` log or syslog at the device:
 
 ```
-... level=info msg="Mender state: authorize-wait -> bootstrapped" module=mender
-... level=error msg="authorize failed: transient error: authorization request failed: failed to execute authorization request:
-Post https://<SERVER-URI>/api/devices/v1/authentication/auth_requests: x509: certificate has expired or is not yet valid" module=state
+... severity=error ... name="http_client" url="https://<SERVER-URI>/api/devices/v1/authentication/auth_requests" msg="https: Failed to perform the SSL handshake: certificate verify failed"
 ```
 
-This could occur in several places, and the distinguishing message is **x509: certificate has expired or is not yet valid**.
-Each TLS certificate has a validity period, *Not Before* and *Not After*, and this message means that the Mender Client concludes that
+This could occur in several places, and the distinguishing message is **certificate verify failed**.
+Each TLS certificate has a validity period, *Not Before* and *Not After*, and this message can mean that the Mender Client concludes that
 the current time is outside this range.
 
 Most commonly this is caused by **incorrect time setting on the device** which runs the Mender Client. Check this by
@@ -241,13 +238,11 @@ overview and description on how to generate new certificates.
 The Mender Client can not connect to the server, typically the first time it tries, and emits messages like the following to the `mender-authd` log or syslog at the device:
 
 ```
-... level=info msg="Mender state: authorize-wait -> bootstrapped" module=mender
-... level=error msg="authorize failed :transient error :authorisation request failed: failed do execute authorisation request:
-Post https://<SERVER-URI>/api/devices/v1/authentication/auth_requests: x509: certificate signed by unknown authority" module=state
+... severity=error ... name="http_client" url="https://<SERVER-URI>/api/devices/v1/authentication/auth_requests" msg="https: Failed to perform the SSL handshake: certificate verify failed"
 ```
 
-This could occur in several places, and the distinguishing message is **x509: certificate signed by unknown authority**.
-The message shows that the Mender Client rejects the Mender Server's certificate because it does not trust the certificate
+This could occur in several places, and the distinguishing message is **certificate verify failed**.
+The message can also mean that the Mender Client rejects the Mender Server's certificate because it does not trust the certificate
 authority (CA).
 
 If your server is using a certificate that is signed by an official Certificate Authority, then you likely
@@ -259,20 +254,24 @@ in its system store.
 
 On the other hand, if you set up the Mender Server yourself as described in
 [Production installation](../../10.Server-installation/04.Production-installation-with-kubernetes/docs.md) and generated certificates as part of it,
-your need to make sure that the server certificates are in `/etc/mender/server.crt` on your device.
+your need to make sure that the server certificates are on your device: in `/usr/local/share/ca-certificates/mender/` for Yocto Project builds,
+or in the file set by `ServerCertificate` in `mender.conf` (for example `/etc/mender/server.crt`) otherwise.
 
-To test that they match, run `cat /etc/mender/server.crt` on your device, and compare that to the output
+To test that they match, run `cat` on these certificate files on your device, and compare that to the output
 of the following command, adjusting the hostnames mender.example.com / s3.example.com (ideally run on device, but can be run from elsewhere as well):
 
 ```
 openssl s_client -showcerts -connect mender.example.com:443 < /dev/null 2>/dev/null | openssl x509 && openssl s_client -showcerts -connect s3.example.com:9000 < /dev/null 2>/dev/null | openssl x509
 ```
 
-If these mismatch, then you need to update `/etc/mender/server.crt` on your client.
+If these mismatch, then you need to update these certificate files on your client, and run `update-ca-certificates` on Yocto Project builds.
 You can do this manually for testing purposes, and you should
 [include the certificates in your Yocto Project build](../../05.Operating-System-updates-Yocto-Project/06.Build-for-production/docs.md#Preparing-the-server-certificates-on-the-client).
 
 ## Depth zero self-signed certificate, openssl verify rc: 18
+
+<!--AUTOVERSION: "versions of the Mender Client older than %"/ignore-->
+!!! Only versions of the Mender Client older than 4.0.0 log this message. Newer versions log `certificate verify failed` instead.
 
 The Mender Client detected a self-signed certificate that is the only one in the chain
 and the same certificate can't be located in the trusted store. That means
@@ -280,6 +279,9 @@ the OpenSSL is unable to verify the server identity. You have to either use
 another (not self-signed) certificate or include the certificate in the local trust store.
 
 ## End entity key too short, openssl verify rc: 66
+
+<!--AUTOVERSION: "versions of the Mender Client older than %"/ignore-->
+!!! Only versions of the Mender Client older than 4.0.0 log this message. Newer versions log `certificate verify failed` instead.
 
 The key length for the end entity in the certificate chain is too short.
 This can happen in conjunction with the security level setting in the OpenSSL
@@ -315,7 +317,7 @@ The `_INCONSISTENT` suffix is appended to the software name on a device when the
 When deploying an update with the Mender Client, you see a log message similar to the following:
 
 ```
-ERRO[0001] update install failed: failed to read and install update: reader: unsupported version: 2  module=state
+... severity=error ... name="Global" msg="Parse error: Failed to parse the version: Only version 3 is supported, received version 2"
 ```
 
 The problem here is most likely that you have built [a new version of the Artifact format](../../02.Overview/03.Artifact/docs.md#artifact-format-versions)
@@ -385,7 +387,7 @@ The block below shows 3 example artifacts.
 |rootfs-image.checksum: b9147deb5|        |rootfs-image.checksum: b9147deb5|
 |                                |        +--------------------------------+
 |Depends:                        |
-|rootfs-image.checksum: 5bb841755|
+|rootfs-image.checksum: 5bb84175 |
 +--------------------------------+
 ```
 
@@ -398,7 +400,7 @@ The block below shows 3 example artifacts.
 `v2 mender-binary-delta`
 * `mender-binary-delta` type artifact - contains only a delta (binary difference between two payloads)
 * Can only be applied on top of a running version with a correct checksum
-    * `rootfs-image.checksum: 5bb841755` defines the checksum
+    * `rootfs-image.checksum: 5bb84175` defines the checksum
 * `checksum` and `rootfs-image.checksum` differ
     * `checksum` - checksum of the delta payload
     * `rootfs-image.checksum` - checksum of the payload once it's running on the device

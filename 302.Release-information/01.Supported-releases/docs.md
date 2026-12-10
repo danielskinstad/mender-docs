@@ -104,7 +104,7 @@ component you use anywhere supports the version of the Artifact format.
 ## Device API version support
 
 The compatibility between the Mender Server and Client is managed by the
-[Device API](https://docs.mender.io/api/#device-apis?target=_blank#device-apis)
+[Device API](https://docs.mender.io/api/?target=_blank#device-apis)
 versions exposed by the Server and used by the Client.
 If the Mender Server supports the API version of the Mender Client, they are compatible.
 

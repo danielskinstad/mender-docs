@@ -42,7 +42,7 @@ To solve it, use the `--no-checksum-provide` flag when creating the artifact. In
 MENDER_ARTIFACT_EXTRA_ARGS = "--no-checksum-provide"
 ```
 
-You will likely then run into another error described above. If so, you can just chose to generate a `v2` artifact and that solves the `--no-checksum-provide` problem as well.
+Alternatively, you can generate a `v2` artifact with `MENDER_ARTIFACT_EXTRA_ARGS = "-v 2"`, which does not have the checksum provide either.
 
 See [here](https://hub.mender.io/t/update-fails/3300?target=_blank) and [here](https://hub.mender.io/t/error-fetching-artifact-headers-failed-installer-failed-to-read-artifact-type-info-provides-values-not-yet-supported/2774?target=_blank) for more discussion on Mender Hub.
 

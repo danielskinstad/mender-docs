@@ -153,7 +153,7 @@ This error stems from the fact that custom u-boot fork recipes are missing hard 
 
 ```
 PROVIDES += "u-boot"
-RPROVIDES_${PN} = "u-boot"
+RPROVIDES:${PN} = "u-boot"
 ```
 
 Detailed explanation how to do it you can find in [Integrating with U-Boot](../../05.Operating-System-updates-Yocto-Project/02.Board-integration/02.Bootloader-support/02.U-Boot//docs.md) section.
