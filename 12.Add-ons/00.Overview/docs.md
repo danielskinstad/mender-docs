@@ -5,8 +5,9 @@ taxonomy:
 ---
 
 The add-ons are independent applications grouped in packages. Please consult the below table
-for the complete list of all supported add-ons. You do not need to install any additional components,
-besides [Mender Connect](../../13.Downloads/02.Device-components/docs.md#mender-connect) for Troubleshoot package.
+for the complete list of all supported add-ons. Each add-on needs its device component:
+[Mender Connect](../../13.Downloads/02.Device-components/docs.md#mender-connect) for Troubleshoot package,
+[mender-configure](../../13.Downloads/02.Device-components/docs.md#mender-configure-add-on) for Configure, and [mender-monitor](../../13.Downloads/02.Device-components/docs.md#monitor) for Monitor.
 
 | Add-on name     | Description | Available in add-on package | `mender-connect` required |
 | --------------- | ----------- | ------------ | ------------ |

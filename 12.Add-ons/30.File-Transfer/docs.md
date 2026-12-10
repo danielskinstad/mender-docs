@@ -39,5 +39,5 @@ for the same device.
 * You can find the mender-connect installation steps for Yocto-based projects,
 and for Debian family,
 in the [customize with Yocto](../../05.Operating-System-updates-Yocto-Project/05.Customize-Mender/docs.md),
-and [customize with Debian](../../04.Operating-System-updates-Debian-family/03.Customize-Mender/docs.md)
+and [customize with Debian](../../13.Downloads/02.Device-components/docs.md#mender-connect)
 respectively.

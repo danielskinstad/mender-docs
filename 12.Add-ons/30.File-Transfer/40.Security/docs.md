@@ -52,4 +52,4 @@ basic security implications of a file transfer:
 * restrict the files you can get to certain owners/groups
 * permit only the transfer of regular files
 * limit the max file size
-* control the average amount of data your device sends or receives per hour
+* control the average amount of data your device sends or receives per minute

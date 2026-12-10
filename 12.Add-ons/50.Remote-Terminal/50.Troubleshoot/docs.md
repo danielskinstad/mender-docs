@@ -47,8 +47,8 @@ To improve reliability, we recommend the following configuration in `/etc/mender
 For more details, see the [configuration of mender-connect](../../90.Mender-Connect/docs.md#configuration).
 
 !!! Note: Starting with `mender-connect` 3.0 and later versions (part of Mender Client 6.0 or later) more proactive defaults have been adopted to improve out-of-the-box reliability:
-!!! *   `ExpireAfterIdle` will default to **600 seconds** (previously `0`/disabled).
-!!! *   `StopExpired` will default to **true** (previously `false`).
+!!! *   `ExpireAfterIdle` defaults to **600 seconds** (previously `0`/disabled).
+!!! *   `StopExpired` defaults to **true** (previously `false`).
 
 
 ## Remote terminal sometimes not working

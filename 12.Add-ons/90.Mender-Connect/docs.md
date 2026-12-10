@@ -36,7 +36,7 @@ The mechanism for providing the configuration file and specifying the configurat
 If you have already built an Artifact containing the rootfs, have a look at [modifying a Mender Artifact](../../09.Artifact-creation/03.Modify-an-Artifact/docs.md).
 
 Following is a complete reference of the configuration options for
-mender-connect along with the default values. The default configuration path is
+mender-connect along with example values. The default configuration path is
 `/etc/mender/mender-connect.conf`.
 
 ```json
@@ -55,7 +55,6 @@ mender-connect along with the default values. The default configuration path is
       "AllowOverwrite": true,
       "RegularFilesOnly": true,
       "PreserveOwner": true,
-      "PreserveGroup": true,
       "PreserveMode": true,
       "Umask": "",
       "Counters": {
@@ -77,16 +76,16 @@ mender-connect along with the default values. The default configuration path is
   "ShellArguments": ["--login"],
   "Sessions": {
     "ExpireAfter": 0,
-    "ExpireAfterIdle": 0,
+    "ExpireAfterIdle": 600,
     "MaxPerUser": 1,
-    "StopExpired": false
+    "StopExpired": true
   },
   "Terminal": {
     "Disable": false,
     "Height": 40,
     "Width": 80
   },
-  "User": ""
+  "User": "nobody"
 }
 ```
 
@@ -101,7 +100,7 @@ mender-connect along with the default values. The default configuration path is
 There are certain features that you would want to keep under finer
 control than just enable/disable. File Transfer is one example; imagine
 you would like to restrict the transfers to a certain user or a group,
-or limit the average number of bytes that a device can transfer in an hour.
+or limit the average number of bytes that a device can transfer per minute.
 The Limits section can be helpful here.
 
 * `Limits`:  Limits configuration options.
@@ -121,9 +120,9 @@ options available:
 * `FollowSymLinks`: if set to true, `mender-connect` will resolve all the links in the target or destination path and the transfer will proceed. If false, and if any part of an upload or download path is a link, `mender-connect` will refuse to carry out the request.
 * `AllowOverwrite`: if set to true, `mender-connect` will overwrite the target file path when processing the upload request. If set to false `mender-connect` will refuse to overwrite the file.
 * `RegularFilesOnly`: allow only the transfer of regular files.
-* `PreserveOwner`: preserve the file owner from the upload request.
-* `PreserveGroup`: preserve the file group from the upload request.
-* `Umask`: set file permission upon upload - string representation. e.g. `"600"`
+* `PreserveOwner`: preserve the file owner and group from the upload request. Currently always enabled.
+* `PreserveMode`: preserve the file mode from the upload request. Currently always enabled.
+* `Umask`: umask for uploaded files; the file mode is set to `0777` with the umask bits cleared - string representation. e.g. `"077"` for owner-only access
 * `Counters`: Bytes transmitted/bytes received limits.
   * `MaxBytesTxPerMinute`: the maximal outgoing bytes that a device can transmit per minute. calculated as a moving exponential average. Omitting this property or setting it to `0` will allow transmits of any size.
   * `MaxBytesRxPerMinute`: the maximal incoming bytes that a device can receive per minute. calculated as a moving exponential average. Omitting this property or setting it to `0` will allow receives of any size.
@@ -160,7 +159,7 @@ options available:
 * `ShellCommand`: Command executed initiating a new remote terminal session.
 * `ShellArguments`: The command line arguments passed to the shell when spawned (defaults to `--login`).
 * `Sessions`: Configuration for remote terminal sessions.
-  * `StopExpired`: Terminate remote terminal sessions after
+  * `StopExpired`: Terminate remote terminal sessions after they expire (`ExpireAfter`/`ExpireAfterIdle`). If false, sessions never expire.
   * `ExpireAfter`: Time in seconds until a remote terminal expires.<sup>*</sup>
   * `ExpireAfterIdle` Time in seconds until a remote terminal expires after not
     receiving any traffic.<sup>*</sup>
@@ -169,7 +168,7 @@ options available:
   * `Disable`: Disable the remote terminal feature.
   * `Height`: Terminal height in number of characters.
   * `Width`: Terminal width in number of characters.
-* `User`: Login user for the remote terminal session.
+* `User`: Login user for the remote terminal session (required).
     
 !!! <sup>*</sup>`ExpireAfter` and `ExpireAfterIdle` are mutually exclusive
 !!! configuration options, only one option can be configured at the time.
