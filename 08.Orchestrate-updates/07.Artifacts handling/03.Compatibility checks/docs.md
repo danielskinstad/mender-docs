@@ -73,7 +73,7 @@ Updates:
         size: 0
 ```
 
-To ensure that, while deploying this Artifact to a Component that already uses it, the Artifact is not installed again, the Interface must report `custom-version=rtos-v1` in its `Provides` output.
+To ensure that, while deploying this Artifact to a Component that already uses it, the Artifact is not installed again, the Interface must report `custom-version=custom-v1` in its `Provides` output.
 The Interface must still report the `version` key from the `Inventory` command output.
 
 See [Artifact selection](../04.Artifact%20selection/docs.md) for more information on how Artifacts

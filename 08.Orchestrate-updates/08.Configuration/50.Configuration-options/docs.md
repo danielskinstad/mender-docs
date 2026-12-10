@@ -47,8 +47,8 @@ The directory where cached Artifacts are stored. Defaults to
 
 ##### MaxSizeBytes
 
-The maximum size in bytes for the Artifacts cache. When the cache exceeds this
-limit, the oldest cached Artifacts are removed to make room for new ones. A
+The maximum size in bytes for the Artifacts cache. If caching an Artifact would
+exceed this limit, the deployment fails. A
 value of `0` means no limit. Defaults to `0`.
 
 Example:
@@ -68,9 +68,8 @@ caching](../../07.Artifacts%20handling/01.Caching/docs.md).
 
 #### HttpsClient
 
-Allows you to configure the certificate, private key, and SSL Engine id to use
-during the SSL handshake. If you provide the certificate and private key as
-locally accessible files you don't have to specify SSLEngine.
+Allows you to configure the client certificate and private key to use during
+the SSL handshake.
 
 If you want to use a Hardware Security Module (HSM) you can provide the private
 key as a [PKCS#11 URI](https://tools.ietf.org/html/rfc7512).

@@ -435,7 +435,7 @@ or the "files tree":
        `---<FILE-n> ...
 ```
 
-### `versions`
+### `version`
 
 `version` is the version of Interface protocol (this document). This is
 reflected by the location of the Interface, which is always inside `v1`
@@ -571,7 +571,7 @@ arguments following that:
 1. the current state
 2. the absolute path of the File API location
 3. the Component type (as defined in the Topology)
-4. *optional*: any other arguments specified in the `Interface_args` list in the Topology
+4. *optional*: any other arguments specified in the `interface_args` list in the Topology
 
 **Note:** The Component ID is NOT passed as an argument to the Interface. Instead, it is determined dynamically by the Orchestrator calling the `Identity` query and using the returned value.
 
@@ -581,7 +581,7 @@ For example:
 # Normal update state call
 update-interface \
     ArtifactInstall \
-    /data/mender/modules/0000 \
+    /var/lib/mender-orchestrator/interfaces/v1/deployments/component_type/0/payloads/0000/tree \
     component_type
 ```
 

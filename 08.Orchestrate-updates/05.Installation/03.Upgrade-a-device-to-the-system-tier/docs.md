@@ -156,7 +156,7 @@ from the Topology. As a result, the Manifest Artifact must be compatible with th
 or the device will not receive the deployment.
 
 1. Build a [Manifest](../../02.Manifest/docs.md) that brings the System device and all other Components to
-   the target state.
+   the target state, and list the device type in its `system_types_compatible` (for example, `["raspberrypi5"]`).
 2. Generate the Manifest Artifact so that it is compatible with the device type. See [Create a Manifest Artifact](../../02.Manifest/01.Manifest-Artifact/docs.md):
 
     ```bash
@@ -166,7 +166,7 @@ or the device will not receive the deployment.
         manifest.yaml
     ```
 
-    !!! Note the `--system-type raspberrypi5` value: it sets the type the Artifact is compatible with. Here it must be the device type the device sends while it still considers itself a standard tier device, not the Topology's `system_type`.
+    !!! Note the `--system-type raspberrypi5` value: it sets the type the Artifact is compatible with, and the generator requires it to also be listed in the Manifest's `system_types_compatible`. Here it must be the device type the device sends while it still considers itself a standard tier device, not the Topology's `system_type`.
 
 3. Deploy the recovery Manifest to the device.
 

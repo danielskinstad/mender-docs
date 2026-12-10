@@ -405,7 +405,7 @@ Download the package:
 <!--AUTOMATION: ignore -->
 <!--AUTOVERSION: "/mender-orchestrator-core_%-1"/mender-orchestrator "/mender-orchestrator/debian/%/"/mender-orchestrator -->
 ```bash
-curl --fail -u "$MENDER_ENTERPRISE_USER" -O https://downloads.customer.mender.io/content/on-prem/mender-orchestrator/debian/1.0.0/mender-orchestrator-core_1.0.0-1%2Bubuntu%2Bresolute_armhf.deb
+curl --fail -u "$MENDER_ENTERPRISE_USER" -O https://downloads.customer.mender.io/content/on-prem/mender-orchestrator/debian/1.0.0/mender-orchestrator-core_1.0.0-1%2Bubuntu%2Bnoble_armhf.deb
 ```
 [/ui-tab]
 [ui-tab title="arm64"]
@@ -554,4 +554,4 @@ Set the DeviceTier to "system" in your `mender.conf`
 
 For production deployments, provision a [Topology](../../03.Topology/docs.md) that defines the components of your system.
 
-Create your Topology configuration file at `MENDER_ORCHESTRATOR_TOPOLOGY_DIR` (default: `/data/mender-orchestrator/topology.yaml`).
+Create your Topology configuration file at `$MENDER_ORCHESTRATOR_TOPOLOGY_DIR/topology.yaml` (default: `/var/lib/mender-orchestrator/topology.yaml`; Yocto and mender-convert images link `/var/lib/mender-orchestrator` to `/data/mender-orchestrator`).

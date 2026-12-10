@@ -251,7 +251,6 @@ root@qemux86-64:~# mender-orchestrator show-provides
 record_id=1 severity=info time="2025-Oct-15 11:08:51.593812" name="Global" msg="Update Interface output (stderr): using interface /sys/class/net/enp0s3"
 gateway.52:54:00:1d:94:82.artifact_name=gateway-v1
 gateway.52:54:00:1d:94:82.data-partition.mender-orchestrator-manifest.version=manifest-v1
-gateway.52:54:00:1d:94:82.device_type=qemux86-64
 gateway.52:54:00:1d:94:82.rootfs-image.version=gateway-v1
 rtos.R123.version=rtos-v1
 rtos.R456.version=rtos-v1
@@ -298,7 +297,6 @@ Test the rollback behavior when a Component update fails:
     record_id=1 severity=info time="2025-Oct-15 11:21:01.770356" name="Global" msg="Update Interface output (stderr): using interface /sys/class/net/enp0s3"
     gateway.52:54:00:1d:94:82.artifact_name=gateway-v2
     gateway.52:54:00:1d:94:82.data-partition.mender-orchestrator-manifest.version=manifest-v2
-    gateway.52:54:00:1d:94:82.device_type=qemux86-64
     gateway.52:54:00:1d:94:82.rootfs-image.checksum=83c6b1eee18dc7e3ac2f47a601bdbd93093785be9220bf386e05c7782affa209
     gateway.52:54:00:1d:94:82.rootfs-image.version=gateway-v2
     rtos.R123.version=rtos-v2

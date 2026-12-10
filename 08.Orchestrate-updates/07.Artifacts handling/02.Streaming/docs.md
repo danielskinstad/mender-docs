@@ -19,4 +19,4 @@ If [Artifact Caching](../01.Caching/docs.md) is enabled, the Orchestrator manage
 
 Because caching requires dedicated disk space, enabling it will partially negate the storage-saving benefits of streaming: one copy of the Artifact will be cached, in contrast to multiple copies (one per Component) when streaming is not used.
 
-However, if there is not enough free disk space to accommodate the cache, the caching step is automatically omitted and the deployment continues to stream normally. See [Storage and Fallback](../01.Caching/docs.md#storage-and-fallback) for more information.
+However, if the cache cannot hold the Artifact (for example, the disk is full or `MaxSizeBytes` is reached), the deployment fails. See [Storage and Fallback](../01.Caching/docs.md#storage-and-fallback) for more information.

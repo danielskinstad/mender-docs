@@ -8,7 +8,7 @@ taxonomy:
 
 ### Installation
 
-**Prerequisites**: The `mender-artifact` tool must be installed on your workstation. Follow the [installation instructions here](../../../13.Downloads/01.Workstation-tools/docs.md#mender-artifact).
+**Prerequisites**: The `mender-artifact` and `yq` tools must be installed on your workstation. Follow the [installation instructions here](../../../13.Downloads/01.Workstation-tools/docs.md#mender-artifact).
 
 Download the generator tool from the repository:
 <!--AUTOVERSION: "/mender-orchestrator-support/%"/mender-orchestrator -->

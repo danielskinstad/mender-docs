@@ -9,7 +9,7 @@ A Topology is a YAML file used for defining the Components of a System.
 The Topology should be provisioned alongside a new System. It defines what Components are present in a System and how they can be updated. Once defined, the Topology is shown as part of Mender Orchestrator's provides, and is sent to the Mender Server as regular inventory through an inventory script.
 
 The mechanism for providing a Topology will depend on your choice of OS distribution or build system.
-It should be located at `MENDER_ORCHESTRATOR_TOPOLOGY_DIR` (default: `/data/mender-orchestrator/topology.yaml`).
+It should be located at `$MENDER_ORCHESTRATOR_TOPOLOGY_DIR/topology.yaml` (default: `/var/lib/mender-orchestrator/topology.yaml`; Yocto and mender-convert images link `/var/lib/mender-orchestrator` to `/data/mender-orchestrator`).
 
 ## Example:
 
