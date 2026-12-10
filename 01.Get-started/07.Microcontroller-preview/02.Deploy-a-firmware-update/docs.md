@@ -55,16 +55,16 @@ With our *Artifact* ready, we'll now use the Mender server to deploy it to the d
 
 ![create deployment](create-deployment.png)
 
-3. This will start the deployment wizard. Since we create a deployment for the specific device, the **Select a device group to target** should be filled in. Choose the release you uploaded: "release-v2". Review the configuration and start the deployment.
+3. This will start the deployment wizard. Since we create a deployment for the specific device, the **Select a device group to target** should be filled in. Choose the release you uploaded: "release-2". Review the configuration and start the deployment.
 4. **Monitor the deployment:** You should see the new deployment listed with the status "Pending" or "In progress." After a short time, it should change as the device downloads and installs the update:
    * The device will download the Artifact. You might see its LED flicker as it writes flash, or you can watch the serial console, which will show logs of download progress.
    * Once downloaded, the client will instruct MCUboot to prepare for an update and reboot the device.
    * The deployment status on the server might show as "Rebooting" then "In progress."
    * The device reboots into MCUboot, which swaps in the new image and boots it as a test image.
-   * The Mender client on the device starts up in the new firmware and reports to the server that it's running the new artifact "release-v2". Assuming no issues, it then marks the update as successful.
+   * The Mender client on the device starts up in the new firmware and reports to the server that it's running the new artifact "release-2". Assuming no issues, it then marks the update as successful.
    * The server's deployment status should eventually become **Finished** (successful). If using hosted Mender, you'll see the deployment move to the "Finished" tab with a status of "Success."
 5. **Verify the new firmware on the device:** You can now check that the device is indeed running the updated firmware:
-   * In the hosted Mender UI, under the Devices tab, look at the device's inventory or details. Once the device reports inventory after the update, the current **Software** (artifact name) should update to "release-v2".
+   * In the hosted Mender UI, under the Devices tab, look at the device's inventory or details. Once the device reports inventory after the update, the current **Software** (artifact name) should update to "release-2".
    * If you have the serial monitor running, you would have seen the new log message `"Hello updated World!"` appear after the reboot, confirming the code change.
 
 ## Done\!
@@ -72,7 +72,7 @@ With our *Artifact* ready, we'll now use the Mender server to deploy it to the d
 Congratulations – you have successfully deployed a new firmware to your microcontroller via Mender\! 🎉
 After the deployment finishes, your device will run the new application code you provided. The update was applied in a robust manner: if the new firmware had failed to start, MCUboot would have rolled back to the previous version automatically on reboot. The new firmware is now permanent because everything went well and the client confirmed the update.
 
-You can repeat the process to iterate on your firmware. For example, try changing the message again or toggling an LED, then create a new artifact (e.g. "release-v3") and deploy it. Each time, ensure the Artifact name and device type are set correctly.
+You can repeat the process to iterate on your firmware. For example, try changing the message again or toggling an LED, then create a new artifact (e.g. "release-3") and deploy it. Each time, ensure the Artifact name and device type are set correctly.
 
 ## Summary and next steps
 
@@ -82,7 +82,7 @@ In this get started guide, we prepared a Zephyr-based microcontroller for OTA up
 * Creating and deploying a firmware update using Mender Artifacts of type zephyr-image.
 
 For now, you can continue exploring by:
-* Trying [different boards](https://github.com/mendersoftware/mender-mcu-integration?target=_blank&tab=readme-ov-file#build-the-project-for-other-boards) (ensure they have MCUboot support; you may use the same project and build for a different board if supported).
+* Trying [different boards](https://github.com/mendersoftware/mender-mcu-integration/tree/main/boards?target=_blank) (ensure they have MCUboot support; you may use the same project and build for a different board if supported).
 * Diving into the code: examine how the Mender client is initialized in the Zephyr app (the integration example provides insight into the API usage).
 * Providing feedback via [Mender Hub](https://hub.mender.io?target=_blank) if you encounter issues or have suggestions.
 

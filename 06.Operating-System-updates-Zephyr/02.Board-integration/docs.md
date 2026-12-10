@@ -29,6 +29,7 @@ manifest:
 CONFIG_MENDER_MCU_CLIENT=y  
 CONFIG_MENDER_SERVER_TENANT_TOKEN="YOUR-TENANT-TOKEN"  
 # if using a self-hosted Mender server  
+# CONFIG_MENDER_SERVER_HOST_ON_PREM=y
 # CONFIG_MENDER_SERVER_HOST="https://my.mender.server"
 ```
 
