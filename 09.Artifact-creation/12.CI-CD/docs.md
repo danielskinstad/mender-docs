@@ -10,7 +10,7 @@ Mender supports production-grade CI/CD pipelines to implement specific use cases
 
 ### Mender CI-workflows Docker image
 
-To help you create CI/CD pipelines, we created [GitHub repository](https://github.com/mendersoftware/mender-ci-workflows/) containing ready to use, battle-tested CI/CD pipeline code snippets that can be used in your workflows. We also provide [mender-ci-tools Docker image](https://hub.docker.com/r/mendersoftware/mender-ci-tools) based on Alpine Linux and provide command-line utilities,`mender-artifact` and `mender-cli` installed.
+To help you create CI/CD pipelines, we created [GitHub repository](https://github.com/mendersoftware/mender-ci-workflows/) containing ready to use, battle-tested CI/CD pipeline code snippets that can be used in your workflows. We also provide [mender-ci-tools Docker image](https://hub.docker.com/r/mendersoftware/mender-ci-tools) based on Debian and provide command-line utilities,`mender-artifact` and `mender-cli` installed.
 
 To locally inspect the Docker image, pull it with the following command:
 <!--AUTOVERSION: "mendersoftware/mender-ci-tools:%"/mender-ci-workflows-->

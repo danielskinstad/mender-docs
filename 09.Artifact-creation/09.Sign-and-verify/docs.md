@@ -83,14 +83,12 @@ creating the signature.
 <!--AUTOVERSION: "mender-%"/mender-->
 ```bash
 mender-artifact write rootfs-image \
--t beaglebone \
+-c beaglebone \
 -n mender-5.2.1 \
 -f core-image-base-beaglebone.ext4 \
 -k private.key \
 -o artifact-signed.mender
 ```
-
-! Make sure the Artifact name specified by the `-n` parameter in the above command matches the value specified when your filesystem image was created.
 
 #### An existing Mender Artifact
 

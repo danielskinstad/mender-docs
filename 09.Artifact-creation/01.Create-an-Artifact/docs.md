@@ -74,7 +74,7 @@ Note specifically that in this case we are creating a *module-image*, using the 
 file](https://hub.mender.io/t/single-file/486/26?target=_blank) [Update
 Module](../../09.Artifact-creation/10.Create-a-custom-Update-Module/docs.md). The Artifact created
 will be compatible with the *raspberrypi4* device type, although you can specify more
-compatible types using multiple times `--compatible-types` if needed. The name of the Artifact is
+compatible types using multiple times `--device-type` if needed. The name of the Artifact is
 declared as *updated-authorized_keys-1.0*, we set the version of the software to *1.0* and indicate
 that it will be installed in the *rootfs* partition. The resulting file `artifact.mender` holds the
 Artifact.
