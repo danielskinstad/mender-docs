@@ -28,7 +28,7 @@ See [the documentation on features](../../../04.Image-customization/01.Features/
 
 If the project is using a board supported by upstream U-Boot, and the build is
 using the `u-boot` recipe as the bootloader provider, then you can skip to [the
-next section](#enabling-u-boot). You can check if the board is using a u-boot
+next section](#enabling-u-boot-integration). You can check if the board is using a u-boot
 fork with the following command (executed in the Yocto build directory):
 
 ```
@@ -58,7 +58,7 @@ steps:
 
    ```bash
    PROVIDES += "u-boot"
-   RPROVIDES_${PN} += "u-boot"
+   RPROVIDES:${PN} += "u-boot"
    ```
 
 3. In the machine section of the board, you need to select the actual u-boot
@@ -70,7 +70,7 @@ steps:
 
    Many machine configurations will probably have this in their setup already.
 
-## Enabling U-Boot
+## Enabling U-Boot integration
 
 To utilize Mender's integration with U-Boot, when building with the Yocto
 Project you need to enable the `mender-uboot` feature using

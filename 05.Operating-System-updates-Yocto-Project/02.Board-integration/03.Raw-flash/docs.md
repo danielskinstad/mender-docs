@@ -18,13 +18,13 @@ the main tree:
 
 * vexpress-a9 emulated by QEMU `meta-mender-qemu`
 
-Both layers provide a set of patches based on their respective upstream U-Boot
+The layer provides a set of patches based on upstream U-Boot
 sources and can be used as a reference when implementing your raw flash based
 machine.
 
 As an example, to illustrate potential pain points we will use a Versatile
 Express CortexA9x4 board, emulated under QEMU (`vexpress-a9` target). See [the
-next example section]().
+next example section](01.Example-QEMU/docs.md).
 
 
 ### Raw flash storage
@@ -76,7 +76,7 @@ manually specified to match the layout expectations of the device.
 
 ```bash
 # Example of string that Mender itself provides:
-MENDER_MTDPARTS = "40000000.flash:512k(u-boot),-(ubi)"
+MENDER_MTDPARTS = "40000000.flash:1m(u-boot)ro,-(ubi)"
 
 # Example of a custom string (this one is for the Toradex Colibri board):
 MENDER_MTDPARTS = "gpmi-nand:512k(mx7-bcb),1536k(u-boot1)ro,1536k(u-boot2)ro,512k(u-boot-env),-(ubi)"

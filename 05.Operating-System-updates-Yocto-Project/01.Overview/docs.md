@@ -54,7 +54,7 @@ If you [run the Mender Client in standalone mode](../../02.Overview/01.Introduct
 
 In order to support robust rollback, Mender requires the device to have a certain partition layout.
 At least four different partitions are needed:
-* one boot partition, containing the U-Boot bootloader and its environment
+* one boot partition, containing the bootloader files (e.g. GRUB/EFI or U-Boot)
 * two partitions for storing the root filesystem and kernel. The kernel image file, zImage, and any device tree binary should be stored in directory `/boot`.
 * one for persistent data
 
