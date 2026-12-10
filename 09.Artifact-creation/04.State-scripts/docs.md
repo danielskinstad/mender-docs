@@ -55,10 +55,9 @@ State scripts are run by the Mender Client after reaching a given state. Before 
 The exceptions are:
 
 * `Idle`
-* `Sync`
 * `ArtifactCommit_Leave`
 * `ArtifactRollback`
-* `ArtifactRollbackReboot`
+* `ArtifactRollbackReboot` (except a failing `ArtifactRollbackReboot_Leave` script, which runs the `ArtifactRollbackReboot_Error` scripts)
 * `ArtifactFailure`
 
 The reason for ignoring most of these and not calling Error scripts is that the state is already an error state, such as for example `ArtifactRollback`. `ArtifactCommit_Leave` is not an error state, but in this case it is too late to go to an Error script, because the Artifact has already been committed.
@@ -81,9 +80,8 @@ In addition, return code `21` is used for the [Retry later](#retry-later) featur
 All other return codes are reserved for future use by Mender and should not be used.
 
 !!! Returning 1 in any of the `Download_Enter` scripts will cause the client to abort the update and
-!!! go back to Idle, but it will not report failure to the server. Therefore the deployment will be
-!!! retried on the next polling cycle. This behavior [may change in the
-!!! future](https://northerntech.atlassian.net/browse/MEN-6319?target=_blank).
+!!! report failure to the server. To postpone the update instead, return `21` (see
+!!! [Retry later](#retry-later)).
 
 ### Retry later
 
@@ -129,16 +127,15 @@ Because of the possible re-execution described above, state scripts should be wr
 
 ## State script logging
 
-Mender captures the standard error (but not standard out) stream from
-state scripts. The standard error stream from state scripts is stored
+Mender captures the standard output and standard error streams from
+state scripts. Both streams are stored
 as part of the Mender deployment log, so it becomes available
 [locally on the client](../../301.Troubleshoot/03.Mender-Client/docs.md#deployment-log-files)
 as well as reported to the server (if the deployment fails) to ease diagnostics.
 
 Thus the state scripts should be written so they output diagnostics
-information to standard error, especially in case of failure
-(returning 1). The maximum size of the log is 10KiB per state script,
-anything above this volume will be truncated.
+information to standard output or standard error, especially in case of failure
+(returning 1).
 
 ## Example use cases
 
@@ -180,7 +177,7 @@ Scripts in `ArtifactCommit_Enter` can do additional sanity checks to make sure t
 
 In order to save power and bandwidth, network connectivity may not be enabled by default on the device, so you want to selectively enable it when needed.
 
-A state script in `Sync_Enter` can enable network connectivity. You could also enable more powerful network connectivity, such as Wi-Fi, with a state script in `Download_Enter`. If the network is not brought up by default on reboot, you should also enable network in `Reboot_Leave`.
+A state script in `Sync_Enter` can enable network connectivity. You could also enable more powerful network connectivity, such as Wi-Fi, with a state script in `Download_Enter`. If the network is not brought up by default on reboot, you should also enable network in `ArtifactReboot_Leave`.
 
 !!! Note that the `Sync_Enter` transition can be reached quite frequently, depending on the [polling intervals](../../03.Client-installation/07.Configuration/01.Polling-intervals/docs.md). The Mender Client also requires network in several following states of the update process to report progress to the Mender Server.
 

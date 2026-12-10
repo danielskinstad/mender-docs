@@ -66,7 +66,7 @@ Every state is optional for an Update Module to implement, however in practice a
 The following states can be implemented for more advanced use cases:
 
 * `ArtifactReboot` and `ArtifactVerifyReboot` states relate to the reboot procedure and verification for a given Artifact installation, if needed. The Update Module can implement them, for instance, for a peripheral update, where you need to perform some special action before the reboot takes place.
-* `ArtifactRollbackReboot` and `ArtifactRollbackVerifyReboot`: you need to use those when the Update Module requires a system reboot after a successful roll back in order to restore the previous software version.
+* `ArtifactRollbackReboot` and `ArtifactVerifyRollbackReboot`: you need to use those when the Update Module requires a system reboot after a successful roll back in order to restore the previous software version.
 
 Please refer to [further reading](#further-reading) for more details.
 
@@ -176,7 +176,7 @@ For more details, see `mender-artifact write module-image --help`
 
 ### Upload and deploy your Artifact
 
-Go to the Artifacts tab in the Mender Server UI and upload your newly generated Mender Artifact. Now go to Deployments and deploy the Artifact to All devices. It should finish within a minute or so.
+Go to the Releases tab in the Mender Server UI and upload your newly generated Mender Artifact. Now go to Deployments and deploy the Artifact to All devices. It should finish within a minute or so.
 
 ### Upload and deploy your Artifact in Standalone Mode
 
