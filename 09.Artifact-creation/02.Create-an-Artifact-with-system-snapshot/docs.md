@@ -59,7 +59,7 @@ mender-artifact write rootfs-image \
     -n artifact-name \
     --software-version 1.0 \
     -o snapshot-release.1.0.mender \
-    -c device-type
+    -c device-type \
     --ssh-args="-p 8122" \
     --ssh-args="-o UserKnownHostsFile=/dev/null" \
     --ssh-args="-o StrictHostKeyChecking=no" \

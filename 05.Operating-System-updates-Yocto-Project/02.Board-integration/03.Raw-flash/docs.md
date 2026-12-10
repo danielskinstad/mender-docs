@@ -18,7 +18,7 @@ the main tree:
 
 * vexpress-a9 emulated by QEMU `meta-mender-qemu`
 
-Both layers provide a set of patches based on their respective upstream U-Boot
+The layer provides a set of patches based on upstream U-Boot
 sources and can be used as a reference when implementing your raw flash based
 machine.
 

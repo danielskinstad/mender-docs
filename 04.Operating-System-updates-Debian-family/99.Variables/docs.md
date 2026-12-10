@@ -114,7 +114,7 @@ By default, this is
 
 Example:
 ```
-MENDER_BOOT_PART_MOUNT_LOCATION = "/boot/firmware"
+MENDER_BOOT_PART_MOUNT_LOCATION="/boot/firmware"
 ```
 
 #### `MENDER_BOOT_PART_NUMBER`

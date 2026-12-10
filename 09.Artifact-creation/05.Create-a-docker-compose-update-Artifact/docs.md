@@ -167,7 +167,7 @@ gen_docker-compose \
     --manifests-dir manifests/ \
     --images-dir images/ \
     --project-name my-webserver \
-    --output-path docker-compose-artifact-v1.mender
+    --output-path docker-compose-artifact-v1.mender \
     -- \
     --software-filesystem data-docker
 ```

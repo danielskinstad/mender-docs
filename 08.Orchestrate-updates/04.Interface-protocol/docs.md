@@ -571,7 +571,7 @@ arguments following that:
 1. the current state
 2. the absolute path of the File API location
 3. the Component type (as defined in the Topology)
-4. *optional*: any other arguments specified in the `Interface_args` list in the Topology
+4. *optional*: any other arguments specified in the `interface_args` list in the Topology
 
 **Note:** The Component ID is NOT passed as an argument to the Interface. Instead, it is determined dynamically by the Orchestrator calling the `Identity` query and using the returned value.
 

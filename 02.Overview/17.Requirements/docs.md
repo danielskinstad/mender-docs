@@ -90,7 +90,7 @@ A minimum policy set to use an Amazon S3 bucket to store Mender Artifacts is:
             ],
             "Effect": "Allow",
             "Resource": "arn:aws:s3:::BUCKET-NAME/*"
-        },
+        }
     ]
 }
 ```

@@ -107,7 +107,7 @@ This command links the file in `/etc/mender-monitor/monitor.d/available` to
 `/etc/mender-monitor/monitor.d/enabled`. You can verify it by running:
 
 ```bash
-readlink /etc/mender-monitor/monitor.d/enabled/service-countdown.sh
+readlink /etc/mender-monitor/monitor.d/enabled/service_countdown.sh
 ```
 
 
@@ -144,7 +144,7 @@ By sending an _OK_ alert you can clean your alert level. Assuming you did not im
 subsystem, then you can force it by running a command similar to the one below (assuming a _service subsystem_):
 
 ```bash
-SERVICE_NAME = "your-service-name"
+SERVICE_NAME="your-service-name"
 monitor_send_alert OK "Service ${SERVICE_NAME} running" "The main process is present again" "${SERVICE_NAME}" "running" "service"
 ```
 

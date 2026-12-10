@@ -385,7 +385,7 @@ The block below shows 3 example artifacts.
 |rootfs-image.checksum: b9147deb5|        |rootfs-image.checksum: b9147deb5|
 |                                |        +--------------------------------+
 |Depends:                        |
-|rootfs-image.checksum: 5bb841755|
+|rootfs-image.checksum: 5bb84175 |
 +--------------------------------+
 ```
 
@@ -398,7 +398,7 @@ The block below shows 3 example artifacts.
 `v2 mender-binary-delta`
 * `mender-binary-delta` type artifact - contains only a delta (binary difference between two payloads)
 * Can only be applied on top of a running version with a correct checksum
-    * `rootfs-image.checksum: 5bb841755` defines the checksum
+    * `rootfs-image.checksum: 5bb84175` defines the checksum
 * `checksum` and `rootfs-image.checksum` differ
     * `checksum` - checksum of the delta payload
     * `rootfs-image.checksum` - checksum of the payload once it's running on the device

@@ -85,10 +85,10 @@ MENDER_ARTIFACT_NAME=release-1 ./docker-mender-convert \
    --config configs/custom_config \
 ```
 
-These four variables hold lists of hooks:
+These variables hold lists of hooks:
 
 * `PLATFORM_MODIFY_HOOKS` - Run after the filesystem is prepared, but before the image is created.
-* `USER_LOCAL_MODIFY_HOOK` - Run after `PLATFORM_MODIFY_HOOKS`.
+* `USER_LOCAL_MODIFY_HOOKS` - Run after `PLATFORM_MODIFY_HOOKS`.
 * `OVERLAY_MODIFY_HOOKS` - Run after overlays application.
 * `PLATFORM_PACKAGE_HOOKS` - Run after image creation, but before compression and bmap
   creation.
