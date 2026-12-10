@@ -40,7 +40,7 @@ The default number of seconds in between every attempt to resend an alert in the
 
 ### DEFAULT_DBUS_ALERT_EXPIRATION_SECONDS
 
-The default dbus pattern expiration period, expressed as a number of seconds, if not set in the check configuration file with `DBUS_PATTERN_EXPIRATION`.
+The default dbus pattern expiration period, expressed as a number of seconds, if not set in the check configuration file with `DBUS_ALERT_EXPIRATION`.
 
 ### DEFAULT_DBUS_ALERT_LEVEL
 

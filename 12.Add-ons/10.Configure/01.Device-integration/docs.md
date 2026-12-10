@@ -164,8 +164,12 @@ if not os.path.exists(config):
 
 ```
 try:
-    configJSON = json.load(config)
-    timezone = configJSON["timezone"]
+    with open(config) as f:
+        configJSON = json.load(f)
+    timezone = configJSON.get("timezone")
+    if timezone is None:
+        print("No timezone configuration found.")
+        sys.exit(0)
     subprocess.run(["timedatectl", "set-timezone", timezone], check=True)
 except json.JSONDecodeError as e:
     print(f"Failed to parse the configuration JSON, error: {e}")

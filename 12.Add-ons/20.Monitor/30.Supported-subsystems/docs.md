@@ -57,13 +57,13 @@ Every time a D-Bus signal matching the watch expression is received, it will tri
 Let's assume you want to raise an alert every time `u-power` raises a signal. To this end, you need to create the check as follows:
 
 ```bash
-#                         "Subsystem"     "Check name"      "Dbus name"      "Dbus pattern"       "Dbus watch expression"                                                                                       "[Optional] Dbus alert expiration"
-mender-monitorctl create     dbus          dbus_check          u-power            ""              "type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path=/org/freedesktop/UPower/devices/battery_BAT0"   5
+#                         "Subsystem"     "Check name"      "Dbus pattern"       "Dbus watch expression"                                                                                       "[Optional] Dbus alert expiration"
+mender-monitorctl create     dbus          u-power               ""              "type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path=/org/freedesktop/UPower/devices/battery_BAT0"   5
 ```
 
 Arguments:
 
-* Dbus name - the name of the watcher
+* Check name - the name of the check, also used as the name of the watcher
 * Dbus pattern - the grep pattern to match on (in the example above empty to match on all notifications)
 * Dbus watch expression - the watch pattern passed to dbus-monitor (can be empty)
 * [Optional] Dbus alert expiration  - time that needs to pass until the pattern match is considered invalidated
@@ -85,5 +85,5 @@ mender-monitorctl create    service           cron                  systemd
 
 Arguments:
 
-* Check name - this server both as a check name and as the name of the service to 
-* Service name - the systemd service to check for 
+* Check name - this serves both as a check name and as the name of the service to monitor
+* Service type - `systemd` or `sysV`
