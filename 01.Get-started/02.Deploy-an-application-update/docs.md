@@ -79,7 +79,7 @@ Drag-and-drop or click **browse** to select the `index.html` file you just creat
 
 When you upload a single file like this, you will get a wizard to
 create a [Mender Artifact](../../02.Overview/03.Artifact/docs.md)
-of the type `file`, which allows you deploy single files to your device.
+of the type `single-file`, which allows you deploy single files to your device.
 
 Ensure the *Destination directory* field is filled as `/data/www/localhost/htdocs` as below, so the `index.html` gets file is placed in the correct destination on the device.
 
