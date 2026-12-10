@@ -52,7 +52,7 @@ only. The behaviour can be modified at any time.
   feature requires enabling `mender-image` too.
 
 * `mender-image-gpt` - Enables a build that provides a Mender partitioned image
-  for use with BIOS GPT based systems (`.biosimg`). Enabling this feature
+  for use with BIOS GPT based systems (`.gptimg`). Enabling this feature
   requires enabling `mender-image` too.
 
 * `mender-image-sd` - Enables a build that provides a Mender partitioned SD card
@@ -65,9 +65,9 @@ only. The behaviour can be modified at any time.
   image (`.uefiimg`). Enabling this feature requires enabling `mender-image` too.
 
 <!--AUTOVERSION: "Yocto-4.0 \"%\" and older"/ignore-->
-* `mender-install` - Enables a build that has Mender installed, with
-  configuration. Note that this does not include the default Mender partition
-  layout, use `mender-image` for that. Note that on
+* `mender-auth-install` and `mender-update-install` - Enable a build that has
+  Mender installed, with configuration. Note that this does not include the
+  default Mender partition layout, use `mender-image` for that. Note that on
   Yocto-4.0 "kirkstone" and older, you need to use `mender-client-install`
   instead.
 
@@ -119,7 +119,8 @@ The currently available classes are:
 
 * `mender-full`: Enables the most common features for Mender, which are:
     * `mender-image`
-    * `mender-install`
+    * `mender-auth-install`
+    * `mender-update-install`
     * `mender-systemd`
     * `mender-image-uefi`
     * `mender-grub`
@@ -129,11 +130,11 @@ The currently available classes are:
   installations, which are:
     * `mender-image`
     * `mender-image-ubi`
-    * `mender-install`
+    * `mender-auth-install`
+    * `mender-update-install`
     * `mender-systemd`
     * `mender-ubi`
     * `mender-uboot`
-    * `mender-growfs-data`
 
 <!--AUTOVERSION: "Yocto releases prior to 2.6 (%)"/ignore-->
 ! Yocto releases prior to 2.6 (thud) used a different feature set by default.

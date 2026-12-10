@@ -58,10 +58,10 @@ Flags added to this variable will be used as extra arguments to the
 `mender-artifact` tool when creating the `.mender` artifact. For example:
 
 ```
-MENDER_ARTIFACT_EXTRA_ARGS:append = " -v 1"
+MENDER_ARTIFACT_EXTRA_ARGS:append = " --compression none"
 ```
 
-The above example builds an artifact with the version 1 format.
+The above example builds an artifact without compression.
 
 
 #### `MENDER_ARTIFACT_NAME`

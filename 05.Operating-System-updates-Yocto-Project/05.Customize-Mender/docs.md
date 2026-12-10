@@ -151,7 +151,7 @@ SRC_URI:append = " file://mender-device-identity"
 
 do_install:append() {
     install -d ${D}/${datadir}/mender/identity
-    install -m 755 ${WORKDIR}/mender-device-identity ${D}/${datadir}/mender/identity/mender-device-identity
+    install -m 755 ${UNPACKDIR}/mender-device-identity ${D}/${datadir}/mender/identity/mender-device-identity
 }
 ```
 
@@ -182,7 +182,7 @@ SRC_URI:append = " file://mender-inventory-custom-attribute"
 
 do_install:append() {
     install -d ${D}/${datadir}/mender/inventory
-    install -m 755 ${WORKDIR}/mender-inventory-custom-attribute ${D}/${datadir}/mender/inventory/mender-inventory-custom-attribute
+    install -m 755 ${UNPACKDIR}/mender-inventory-custom-attribute ${D}/${datadir}/mender/inventory/mender-inventory-custom-attribute
 }
 ```
 
@@ -244,7 +244,7 @@ SRC_URI:append = " file://custom-update-module"
 
 do_install:append() {
     install -d ${D}/${datadir}/mender/modules/v3
-    install -m 755 ${WORKDIR}/custom-update-module ${D}/${datadir}/mender/modules/v3/custom-update-module
+    install -m 755 ${UNPACKDIR}/custom-update-module ${D}/${datadir}/mender/modules/v3/custom-update-module
 }
 ```
 
@@ -267,10 +267,10 @@ Delta update support is covered in [its own sub section](01.Delta-update-support
 ### Mender Connect
 
 We do not enable Mender Connect by default, unless you are building with the demo layer.
-To enable Mender Connect you can add it either via your own `.bbappend` recipe file,
+To enable Mender Connect you can add it either via your own image recipe,
 or via your `local.conf` file.
 
-To add it to a recipe file, create `mender_%.bbappend` and add this:
+To add it to your image recipe, add this:
 
 ```bash
 IMAGE_INSTALL:append = " mender-connect"
@@ -294,10 +294,6 @@ augment the `mender-connect` recipe with the new configuration. For example, cre
 ```bash
 FILESEXTRAPATHS:prepend := "${THISDIR}/<DIRECTORY-WITH-MENDER-CONNECT-CONF>:"
 SRC_URI:append = " file://mender-connect.conf"
-
-do_install:append() {
-    install -m 600 ${WORKDIR}/mender-connect.conf ${D}/${sysconfdir}/mender/mender-connect.conf
-}
 ```
 
 Replace <DIRECTORY-WITH-MENDER-CONNECT-CONF> with the path to the `mender-connect.conf` file, relative to the recipe file.
@@ -438,7 +434,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/<DIRECTORY-WITH-MENDER-GATEWAY-CONF>:"
 SRC_URI:append = " file://mender-gateway.conf"
 
 do_install:append() {
-    install -m 600 ${WORKDIR}/mender-gateway.conf ${D}/${sysconfdir}/mender/mender-gateway.conf
+    install -m 600 ${UNPACKDIR}/mender-gateway.conf ${D}/${sysconfdir}/mender/mender-gateway.conf
 }
 ```
 

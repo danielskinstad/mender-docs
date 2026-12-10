@@ -176,9 +176,10 @@ here are the basic steps needed to do this however your actual setup may require
 Please make sure you are standing in the directory where `poky` resides,
 i.e. the top level of the Yocto Project build tree, and run these commands:
 
-<!--AUTOVERSION: "-b % https://github.com/mendersoftware/meta-mender"/meta-mender-->
+<!--AUTOVERSION: "-b % https://github.com/mendersoftware/meta-mender"/meta-mender "-b % https://git.openembedded.org/meta-openembedded"/meta-mender-->
 ```bash
 git clone -b wrynose https://github.com/mendersoftware/meta-mender
+git clone -b wrynose https://git.openembedded.org/meta-openembedded
 ```
 
 <!--AUTOVERSION: "the HEAD of the % branch"/meta-mender-->
@@ -196,6 +197,7 @@ current working directory.
 Then, add the Mender layers into your project:
 
 ```bash
+bitbake-layers add-layer ../meta-openembedded/meta-oe
 bitbake-layers add-layer ../meta-mender/meta-mender-core
 ```
 
@@ -211,7 +213,7 @@ bitbake-layers add-layer ../meta-mender/meta-mender-demo
 
 Add these lines to the start of your `conf/local.conf`:
 
-<!--AUTOVERSION: "releases % and older"/ignore "# PREFERRED_VERSION_mender = \"%"/mender "# PREFERRED_VERSION_mender-client = \"%"/mender "# PREFERRED_VERSION_mender-artifact = \"%"/mender-artifact "# PREFERRED_VERSION_mender-artifact-native = \"%"/mender-artifact "# PREFERRED_VERSION_mender-connect = \"%"/mender-connect "specify \"%-git"/ignore-->
+<!--AUTOVERSION: "# PREFERRED_VERSION_mender = \"%"/mender "# PREFERRED_VERSION_mender-client = \"%"/mender "# PREFERRED_VERSION_mender-artifact = \"%"/mender-artifact "# PREFERRED_VERSION_mender-artifact-native = \"%"/mender-artifact "# PREFERRED_VERSION_mender-connect = \"%"/mender-connect "specify \"%-git"/ignore-->
 ```bash
 # The name of the disk image and Artifact that will be built.
 # This is what the device will report that it is running, and different updates must have different names
@@ -244,13 +246,7 @@ MACHINE = "<YOUR-MACHINE>"
 # PREFERRED_VERSION_mender-artifact-native = "4.4.2"
 # PREFERRED_VERSION_mender-connect = "3.1.1"
 
-# The following settings to enable systemd are needed for all Yocto
-# releases sumo and older.  Newer releases have these settings conditionally
-# based on the MENDER_FEATURES settings and the inherit of mender-full above.
-DISTRO_FEATURES:append = " systemd"
-VIRTUAL-RUNTIME_init_manager = "systemd"
-DISTRO_FEATURES_OPTED_OUT = "sysvinit"
-VIRTUAL-RUNTIME_initscripts = ""
+INIT_MANAGER = "systemd"
 
 ARTIFACTIMG_FSTYPE = "ext4"
 

@@ -10,19 +10,20 @@ taxonomy:
 
 ## Integrate `mender-docker-compose` into the Yocto environment
 
-Add the `meta-mender-extended` layer to your Yocto environment:
-
-```bash
-bitbake-layers add-layer ../sources/meta-mender/meta-mender-extended
-```
-
-You'll also need to add layers required for Docker support:
+First, add the layers required for Docker support:
 
 ```bash
 # Add required layers for Docker support
-bitbake-layers add-layer ../sources/poky/meta-virtualization
+bitbake-layers add-layer ../sources/meta-openembedded/meta-python
 bitbake-layers add-layer ../sources/meta-openembedded/meta-networking
 bitbake-layers add-layer ../sources/meta-openembedded/meta-filesystems
+bitbake-layers add-layer ../sources/meta-virtualization
+```
+
+Then add the `meta-mender-extended` layer to your Yocto environment:
+
+```bash
+bitbake-layers add-layer ../sources/meta-mender/meta-mender-extended
 ```
 
 Add the following to your `local.conf` to include `mender-docker-compose` in your build:
