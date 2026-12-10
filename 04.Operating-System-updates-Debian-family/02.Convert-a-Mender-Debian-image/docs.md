@@ -149,12 +149,6 @@ build the required containers:
 
 Run mender-convert from inside the container with your desired options, e.g.
 
-```bash
-# move overlay to the input folder
-mkdir -p input/overlay
-mv <PATH_TO_MY_OVERLAY>/* input/overlay/*
-```
-
 <br> 
 Convert the Image 
 
@@ -181,7 +175,7 @@ MENDER_ARTIFACT_NAME=release-1 ./docker-mender-convert \
 !!! Make sure to replace <DEBIAN\_RELEASE\> in the line --config configs/raspberrypi/uboot/debian/raspberrypi5_<DEBIAN\_RELEASE\>_64bit_config \ with your own specific release.
  
 Conversion will take 10-30 minutes, depending on image size and resources
-available. In the meantime can watch `work/convert.log` for progress and
+available. In the meantime can watch `logs/convert.log.*` for progress and
 diagnostics information.
 
 After it finishes, you can find your images in the `deploy` directory on your

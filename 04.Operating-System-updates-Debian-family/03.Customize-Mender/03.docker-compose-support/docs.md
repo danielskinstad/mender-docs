@@ -85,9 +85,10 @@ Download the `mender-delta-docker-compose` binaries following the
 Follow the above instructions for integrating the `mender-docker-compose` Update
 Module and add the `delta-docker-compose` Update Module to the overlay:
 
+<!--AUTOVERSION: "delta-docker-compose-%"/mender-delta-docker-compose-->
 ```bash
 sudo mkdir -p input/rootfs_overlay_docker_compose/usr/share/mender/modules/v3/
-sudo cp ~/delta-docker-compose input/rootfs_overlay_docker_compose/usr/share/mender/modules/v3/
+sudo cp ~/delta-docker-compose-1.0.0/delta-docker-compose input/rootfs_overlay_docker_compose/usr/share/mender/modules/v3/
 ```
 
 

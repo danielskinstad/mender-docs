@@ -90,7 +90,7 @@ in the configuration.
 
 > Value:
 
-This option allows fine grained control of the boot partition device path and overrides `MENDER_STORAGE_DEVICE` and `MENDER_BOOT_PART_NUMBER` settings. If part-uuid is used then you will need to also enable `MENDER_ENABLE_PARTUUID`
+This option allows fine grained control of the boot partition device path and overrides `MENDER_STORAGE_DEVICE_BASE` and `MENDER_BOOT_PART_NUMBER` settings. If part-uuid is used then you will need to also enable `MENDER_ENABLE_PARTUUID`
 
 Examples: 
 ```
@@ -114,7 +114,7 @@ By default, this is
 
 Example:
 ```
-MENDER_BOOT_PART_MOUNT_LOCATION = "/boot/firmware"
+MENDER_BOOT_PART_MOUNT_LOCATION="/boot/firmware"
 ```
 
 #### `MENDER_BOOT_PART_NUMBER`
@@ -204,7 +204,7 @@ value will be `lzma` or `gzip`, depending on the input image compression.
 
 > Value:
 
-This option allows fine grained control of the data partition device path and overrides `MENDER_STORAGE_DEVICE` and `MENDER_DATA_PART_NUMBER` settings. If part-uuid is used then you will need to also enable `MENDER_ENABLE_PARTUUID`
+This option allows fine grained control of the data partition device path and overrides `MENDER_STORAGE_DEVICE_BASE` and `MENDER_DATA_PART_NUMBER` settings. If part-uuid is used then you will need to also enable `MENDER_ENABLE_PARTUUID`
 
 Examples: 
 ```
@@ -258,28 +258,11 @@ the value of '/etc/hostname'.
 This option enables the use of partuuid's as partition block device references. The variables `MENDER_BOOT_PART`, `MENDER_ROOTFS_PART_A`, `MENDER_ROOTFS_PART_B` and `MENDER_DATA_PART` should also be set in conjunction with this variable to ensure reproducible builds with the same part-uuids.
 
 
-#### `MENDER_ENABLE_SYSTEMD`
-
-> Values: y(default)/n
-
-If you want the Mender Client to operate in managed mode and connect to a
-server, then this should be enabled. If you are not interested connecting to a
-server and will only be running standalone mode updates, then you can safely
-disable this.
-
-
 #### `MENDER_GITHUB_ORG`
 
 > Value: https://github.com/mendersoftware (default)
 
 The URL prefix for looking up the mendersoftware dependencies.
-
-
-#### `MENDER_KERNEL_DEVICETREE`
-
-> Value: kernel.dtb (default)
-
-Set the name of the kernel devicetree file.
 
 
 #### `MENDER_PARTITION_ALIGNMENT`
@@ -293,7 +276,7 @@ The partition alignment expressed in bytes.
 
 > Value:
 
-This option allows fine grained control of the first (A) rootfs partition device path and overrides `MENDER_STORAGE_DEVICE` and `MENDER_ROOTFS_PART_A_NUMBER` settings. If part-uuid is used then you will need to also enable `MENDER_ENABLE_PARTUUID`
+This option allows fine grained control of the first (A) rootfs partition device path and overrides `MENDER_STORAGE_DEVICE_BASE` and `MENDER_ROOTFS_PART_A_NUMBER` settings. If part-uuid is used then you will need to also enable `MENDER_ENABLE_PARTUUID`
 
 Examples: 
 ```
@@ -314,7 +297,7 @@ Set the default index of the rootfs part-A partition.
 
 > Value:
 
-This option allows fine grained control of the first (B) rootfs partition device path and overrides `MENDER_STORAGE_DEVICE` and `MENDER_ROOTFS_PART_B_NUMBER` settings. If part-uuid is used then you will need to also enable `MENDER_ENABLE_PARTUUID`
+This option allows fine grained control of the first (B) rootfs partition device path and overrides `MENDER_STORAGE_DEVICE_BASE` and `MENDER_ROOTFS_PART_B_NUMBER` settings. If part-uuid is used then you will need to also enable `MENDER_ENABLE_PARTUUID`
 
 Examples: 
 ```
@@ -331,7 +314,7 @@ Examples:
 Set the default index of the rootfs part-B partition.
 
 
-#### `MENDER_STORAGE_DEVICE`
+#### `MENDER_STORAGE_DEVICE_BASE`
 
 > Value: /dev/mmcblk0p (default)
 

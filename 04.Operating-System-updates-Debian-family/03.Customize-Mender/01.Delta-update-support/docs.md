@@ -9,7 +9,7 @@ taxonomy:
 ! For a delta integration tested in our pipelines, please use Yocto to generate your images with delta.
 
 You have access to robust delta updates if you are using [Mender Professional](https://mender.io/product/features?target=_blank) or
-[Mender Enterprise](https://mender.io/product/features?target=_blank). This section describes how to enable delta updates on your devices by installing the `mender-binary-delta` Update Module with your Yocto Project build.
+[Mender Enterprise](https://mender.io/product/features?target=_blank). This section describes how to enable delta updates on your devices by installing the `mender-binary-delta` Update Module in your Debian-based image.
 
 Once your devices support installing delta updates, see [Create a Delta update Artifact](../../../09.Artifact-creation/06.Create-a-Delta-update-Artifact/docs.md) for a tutorial on creating a delta update from two Operating System updates.
 

@@ -85,10 +85,10 @@ MENDER_ARTIFACT_NAME=release-1 ./docker-mender-convert \
    --config configs/custom_config \
 ```
 
-These four variables hold lists of hooks:
+These variables hold lists of hooks:
 
 * `PLATFORM_MODIFY_HOOKS` - Run after the filesystem is prepared, but before the image is created.
-* `USER_LOCAL_MODIFY_HOOK` - Run after `PLATFORM_MODIFY_HOOKS`.
+* `USER_LOCAL_MODIFY_HOOKS` - Run after `PLATFORM_MODIFY_HOOKS`.
 * `OVERLAY_MODIFY_HOOKS` - Run after overlays application.
 * `PLATFORM_PACKAGE_HOOKS` - Run after image creation, but before compression and bmap
   creation.
@@ -111,7 +111,7 @@ An example of overriding the `mender_create_artifact` hook is provided below.
 Create a custom configuration file with a custom implementation of `mender_create_artifact`:
 
 ```bash
-cat <<- EOF >> configs/custom_config
+cat <<- 'EOF' >> configs/custom_config
 mender_create_artifact() {
   local -r device_type="${1}"
   local -r artifact_name="${2}"
@@ -160,10 +160,8 @@ contains:
 ```bash
 rootfs_overlay_demo
 └── etc
-    ├── hosts
     └── mender
-        ├── mender.conf
-        └── server.crt
+        └── mender.conf
 ```
 
 The files and folders shown above will become a part of the final filesystem
@@ -176,10 +174,6 @@ When invoking mender-convert, pass the `--overlay` argument with the name of the
 overlay directory:
 
 ```bash
-# prepare overlay
-mkdir -p input/rootfs_overlay_demo
-cp -r rootfs_overlay_demo/* input/rootfs_overlay_demo/
-
 # run conversion
 MENDER_ARTIFACT_NAME=release-1 ./docker-mender-convert \
    --disk-image "$IMAGE" \
