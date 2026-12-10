@@ -24,7 +24,7 @@ machine.
 
 As an example, to illustrate potential pain points we will use a Versatile
 Express CortexA9x4 board, emulated under QEMU (`vexpress-a9` target). See [the
-next example section]().
+next example section](01.Example-QEMU/docs.md).
 
 
 ### Raw flash storage
