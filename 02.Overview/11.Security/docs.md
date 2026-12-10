@@ -44,7 +44,7 @@ passes the public key in authorization requests to the server and you can see th
 public key of a Device in the Mender UI.
 
 <!-- AUTOVERSION: "version %"/ignore -->
-!!!!! Mender Client version 4.1.0 and later generates an Ed25519 key pair by
+!!!!! Mender Client version 5.0.0 and later generates an Ed25519 key pair by
 !!!!! default, while prior versions generated a 3072 bit RSA key by default.
 !!!!! These have the same security level (128 bit), but the Ed25519 keys are
 !!!!! smaller and more efficient.
