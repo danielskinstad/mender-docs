@@ -73,8 +73,7 @@ FILES:${PN}:append = " \
 "
 do_install:append () {
   mkdir -p ${D}/${datadir}/mender/modules/v3
-  find ${WORKDIR}
-  install -m 755 ${WORKDIR}/deb ${D}/${datadir}/mender/modules/v3/deb
+  install -m 755 ${UNPACKDIR}/deb ${D}/${datadir}/mender/modules/v3/deb
 }
 ```
 
@@ -106,9 +105,9 @@ Execute an snippet like this one:
 
 <!--AUTOVERSION: "mender-update-modules/%/deb"/ignore-->
 ```
-mkdir -p work/rootfs/usr/share/mender/modules/v3
-wget -P work/rootfs/usr/share/mender/modules/v3 https://raw.githubusercontent.com/mendersoftware/mender-update-modules/master/deb/module/deb
-chmod 0755 work/rootfs/usr/share/mender/modules/v3/deb
+mkdir -p /usr/share/mender/modules/v3
+wget -P /usr/share/mender/modules/v3 https://raw.githubusercontent.com/mendersoftware/mender-update-modules/master/deb/module/deb
+chmod 0755 /usr/share/mender/modules/v3/deb
 ```
 
 ### Upgrade the Mender Client 3.x series to 4.x series
@@ -146,8 +145,8 @@ gets installed as part of the Mender Client to serve the needs of the external r
 #### Upgrade using Debian packages
 
 In the [Mender APT repositories](../../../13.Downloads/02.Device-components/docs.md#set-up-the-apt-repository) `mender-client`
-package corresponds to the Mender Client written in Go (version 3.x.y). This package is installed by default
-from our [Express installation script](../../../13.Downloads/02.Device-components/docs.md#express-installation). To upgrade from the
+package corresponds to the Mender Client written in Go (version 3.x.y). Devices set up with older versions of
+our [Express installation script](../../../13.Downloads/02.Device-components/docs.md#express-installation) may still have it installed. To upgrade from the
 legacy Mender Client to the 4.x series on Debian and Ubuntu, you can install the `mender-client4` running:
 
 <!--AUTOMATION: ignore -->

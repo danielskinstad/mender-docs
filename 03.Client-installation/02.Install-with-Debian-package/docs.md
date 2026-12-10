@@ -114,11 +114,11 @@ Finally, to restart the Mender service for the new configuration to take effect 
 
 <!--AUTOMATION: ignore -->
 ```bash
-sudo systemctl restart mender-updated
+sudo systemctl restart mender-authd mender-updated
 ```
 
 <!--AUTOVERSION: "Mender Client older than %"/ignore-->
-!!! If you are using a Mender Client older than 4.0.0, replace `mender-updated` with
+!!! If you are using a Mender Client older than 4.0.0, replace `mender-authd mender-updated` with
 !!! `mender-client` in the snippet above.
 
 ## Install from source

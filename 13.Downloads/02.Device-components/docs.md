@@ -210,8 +210,8 @@ sudo apt-get upgrade
 
 ### Install using the APT repository
 
-`mender-client` is available in the APT repository.
-Follow the steps in [Set up the APT repository](#set-up-the-apt-repository) chapter to enable the repository and install `mender-client`.
+`mender-client4` is available in the APT repository.
+Follow the steps in [Set up the APT repository](#set-up-the-apt-repository) chapter to enable the repository and install `mender-client4`.
 
 Update the package index and install the Mender Client:
 
@@ -1388,7 +1388,9 @@ tar xvf mender-binary-delta-1.6.1.tar.xz
 
 The file structure should look like this:
 
+<!--AUTOVERSION: "mender-binary-delta-%"/mender-binary-delta-->
 ```text
+mender-binary-delta-1.6.1
 ├── aarch64
 │   ├── mender-binary-delta
 │   └── mender-binary-delta-generator
@@ -1455,7 +1457,7 @@ Now, download the archive with the following command:
 <!--AUTOMATION: ignore -->
 <!--AUTOVERSION: "mender-delta-container-modules/yocto/%/delta-docker-compose-%.tar.xz"/mender-delta-docker-compose-->
 ```bash
-wget --auth-no-challenge --user "MENDER_ENTERPRISE_USER" --password "MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-delta-container-modules/yocto/1.0.0/delta-docker-compose-1.0.0.tar.xz
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-delta-container-modules/yocto/1.0.0/delta-docker-compose-1.0.0.tar.xz
 ```
 [/ui-tab]
 [/ui-tabs]
