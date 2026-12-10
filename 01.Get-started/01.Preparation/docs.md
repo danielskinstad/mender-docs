@@ -48,7 +48,7 @@ You can learn how to integrate other devices and OSes later.
   evaluate key Mender use cases.
 
   This tutorial provides the steps for preparing your workstation to be able to run
-  a virtual ([QEMU process emulator](https://www.qemu.org/?target=_blank)) device with Mender
+  a virtual ([Docker container](https://www.docker.com/?target=_blank)) device with Mender
   integrated.
 
 

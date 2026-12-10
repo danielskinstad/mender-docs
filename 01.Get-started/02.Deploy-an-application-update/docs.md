@@ -79,7 +79,7 @@ Drag-and-drop or click **browse** to select the `index.html` file you just creat
 
 When you upload a single file like this, you will get a wizard to
 create a [Mender Artifact](../../02.Overview/03.Artifact/docs.md)
-of the type `file`, which allows you deploy single files to your device.
+of the type `single-file`, which allows you deploy single files to your device.
 
 Ensure the *Destination directory* field is filled as `/data/www/localhost/htdocs` as below, so the `index.html` gets file is placed in the correct destination on the device.
 
@@ -116,7 +116,7 @@ You will now see a new Release containing this Artifact under the **Releases** t
 Click through the deployment wizard to make a new deployment, similarly to what you did in
 [Step 1 - Create a Deployment](#step-1-create-a-deployment); this time, use the *hello-world* Release.
 
-Once the deployment finishes, refresh the demo web page from Step 1. If your deployment was successful, the `index.html file has updated on your device, and the page will now only show 'Hello World!'
+Once the deployment finishes, refresh the demo web page from Step 1. If your deployment was successful, the `index.html` file has updated on your device, and the page will now only show 'Hello World!'
 
 **Congratulations!** You have successfully created and deployed a custom application update
 using Mender!

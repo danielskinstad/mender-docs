@@ -10,7 +10,7 @@ taxonomy:
 !!!!! for an overview of all Mender plans and features.
 
 !!! This tutorial is not supported by the virtual device because it does not come
-!!! with a package manager to install the needed dependencies.
+!!! with a full systemd environment.
 
 This tutorial will walk you through how to monitor your device and its applications with
 Mender. We will be using the [Monitor Add-on](../../12.Add-ons/20.Monitor/docs.md), allowing you to monitor various system parts.
@@ -92,7 +92,7 @@ Once you remove the USB device, the log subsystem triggers an alert, which you c
 !!! sudo su
 !!! cd /usr/share/mender-monitor
 !!! source lib/monitor-lib.sh
-!!! monitor_send_alert OK "Log file contains \[.*\] +usb [\w\-\.]+: USB disconnect" "\[.*\] +usb [\w\-\.]+: USB disconnect present in /var/log/kern.log" "log_usb_disconnect" LOGCONTAINS "log" "\[.*\] +usb [\w\-\.]+: USB disconnect" "/var/log/kern.log" 
+!!! monitor_send_alert OK "Log file contains kernel: +usb [A-Za-z0-9\.-]+: USB disconnect" "kernel: +usb [A-Za-z0-9\.-]+: USB disconnect present in @journalctl --follow" "Mender USB disconnect" LOGCONTAINS "log" "kernel: +usb [A-Za-z0-9\.-]+: USB disconnect" "@journalctl --follow" 
 !!! ```
 
 ### Monitor disk usage
@@ -269,7 +269,7 @@ First, create a check for the `log` monitoring subsystem named `auth_root_sessio
 the following command:
 
 ```bash
-sudo mender-monitorctl create log auth_root_session "Started User Manager for UID 0" "@journalctl --follow"
+sudo mender-monitorctl create log auth_root_session "User Manager for UID 0" "@journalctl --follow"
 sudo mender-monitorctl enable log auth_root_session
 sudo systemctl restart mender-monitor
 ```

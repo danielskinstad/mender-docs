@@ -71,7 +71,7 @@ Download the Raspberry Pi OS image ready for Mender:
 Flash the image without doing any configuration.
 !!! NB: Make sure the path to the SD is correct before flashing.
 ```bash
-dd if=/path/to/image.img of=path/to/sdX bs=4M status=progress
+xzcat /path/to/image.img.xz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
 Then, insert the SD card you flashed above and find the `boot` partition inside it.
