@@ -118,8 +118,9 @@ Updates:
   - Type: docker-compose
     Provides:
       data-docker.mender-docker-compose.my-webserver.version: docker-compose-artifact-v1
+      mender-docker-compose.my-webserver.checksum: fd8d96ae26641af55528d7435f1f61bd3462d8168cb7130e5dac124e24710595
     Depends: {}
-    Clears Provides: [*mender-docker-compose_*]
+    Clears Provides: [*mender-docker-compose.*]
     Metadata:
       {
         "project_name": "my-webserver",

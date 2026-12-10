@@ -109,9 +109,9 @@ The settings apply to the newly generated Delta Artifacts only. Existing Delta A
 
 The Mender Server will trigger the generation of a binary delta Artifact and offer it for deployment only if all the following conditions are met:
 
-* The device reports `rootfs.version` (`rootfs-image.update-module.docker-compose.version`)
-* The device reports `rootfs.chksum` (`mender-docker-compose.PROJECT_NAME.checksum`)
-* There exists a full rootfs (`docker-compose`) Artifact in the tenant account that exactly matches the reported `rootfs.version` (`rootfs-image.update-module.docker-compose.version`) and `rootfs.chksum` (`mender-docker-compose.PROJECT_NAME.checksum`)
+* The device reports `rootfs-image.version` (`rootfs-image.update-module.docker-compose.version`)
+* The device reports `rootfs-image.checksum` (`mender-docker-compose.PROJECT_NAME.checksum`)
+* There exists a full rootfs (`docker-compose`) Artifact in the tenant account that exactly matches the reported `rootfs-image.version` (`rootfs-image.update-module.docker-compose.version`) and `rootfs-image.checksum` (`mender-docker-compose.PROJECT_NAME.checksum`)
 * The device has reported the existence of the `mender-binary-delta` (`docker-compose`) module in its available `update_modules`
 
 If any of these conditions are not met, the server will not trigger the generation of a binary delta Artifact,
