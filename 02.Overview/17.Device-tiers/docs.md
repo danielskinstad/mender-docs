@@ -94,7 +94,7 @@ When a device is configured with the system tier, the Mender Client uses the Sys
 - Polling for deployments
 - Installing Manifest Artifacts (payload type `mender-orchestrator-manifest`)
 
-The regular Device type is used in all other cases, allowing a System device to receive both Manifests and regular rootfs updates.
+The regular Device type is used in all other cases, allowing a System device to receive Manifests and to install regular rootfs updates as part of an orchestrated deployment.
 
 ## Device tier limits and restrictions
 
@@ -143,12 +143,12 @@ Please consult with the documentation for your integration method for setting th
 
 When a device changes tier:
 
-1. **New authentication set**: The device creates a new authentication request with the new tier value
-2. **Pending state**: The new authentication set enters the "pending" state, awaiting authorization
-3. **User approval**: An administrator must authorize the new authentication set through the UI or API,
+1. **Configuration update**: The device configuration (on the device itself) must be updated to send the correct tier in future authentication requests
+2. **New authentication set**: The device creates a new authentication request with the new tier value
+3. **Pending state**: The new authentication set enters the "pending" state, awaiting authorization
+4. **User approval**: An administrator must authorize the new authentication set through the UI or API,
    or automatically using [mTLS authentication](/11.Server-integration/04.Mender-Gateway/10.Mutual-TLS-authentication/01.Keys-and-certificates/docs.md).
-4. **Transition**: Once accepted, the old authentication set is rejected and the device operates with the new tier
-5. **Configuration update**: The device configuration (on the device itself) must be updated to send the correct tier in future authentication requests
+5. **Transition**: Once accepted, the old authentication set is rejected and the device operates with the new tier
 
 **Important considerations:**
 
