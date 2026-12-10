@@ -48,22 +48,6 @@ or older.
 
 Allows you to configure additional connection-related settings.
 
-##### DeviceTier
-
-This option describes class of an authenticated device in Mender.
-Depending on the value:
-* different device limitations will be applied by the Server
-* new capabilities can be unlocked (manifest updates etc.)
-
-More details can be found in [device tiers documentation](../../../02.Overview/17.Device-tiers/docs.md)
-
-Possible values:
-* `standard`
-* `system`
-* `micro`
-
-!!!!! If DeviceTier is not set it will be treated as `standard` DeviceTier.
-
 ##### DisableKeepAlive
 
 !! This option is not supported starting from the Mender Client version 4.0, and all the HTTP requests will be sent without the Keep-Alive header.
@@ -93,6 +77,22 @@ The above will cause the client keep a connection and to terminate it after 30 s
 During the 30 seconds each request will reuse an existing connection, which should
 in principle reduce the bandwidth, as we avoid a TLS negotiation and connection establishing
 every time the client has to contact the server.
+
+#### DeviceTier
+
+This option describes class of an authenticated device in Mender.
+Depending on the value:
+* different device limitations will be applied by the Server
+* new capabilities can be unlocked (manifest updates etc.)
+
+More details can be found in [device tiers documentation](../../../02.Overview/17.Device-tiers/docs.md)
+
+Possible values:
+* `standard`
+* `system`
+* `micro`
+
+!!!!! If DeviceTier is not set it will be treated as `standard` DeviceTier.
 
 #### HttpsClient
 
@@ -181,7 +181,7 @@ intervals](../01.Polling-intervals/docs.md).
 
 An integer that specifies the number of seconds that an update module is allowed
 to run, before it is considered hung and killed. The process will first be sent
-a SIGTERM signal, and one minute later, if it has not exited, a SIGKILL signal
+a SIGTERM signal, and 10 seconds later, if it has not exited, a SIGKILL signal
 is sent. The default is 4 hours.
 
 #### RetryDownloadCount
@@ -206,7 +206,7 @@ It applies to the following Device APIs:
     * _for historical reasons, commit gets reported to the server as a second "install"_
 
 
-If the setting is zero (the default), the maximum number of retries is `3 * ceil(log2(RetryPollIntervalSeconds) + 1)`.
+If the setting is zero (the default), the maximum number of retries is `3 * (ceil(log2(max(RetryPollIntervalSeconds, 60) / 60)) + 1)`.
 
 Introduced in Mender Client 3.3.
 
@@ -214,8 +214,8 @@ Introduced in Mender Client 3.3.
 
 Maximum interval to retry contacting to the server on failed communications. 
 
-**Minimum value.** 
-Must be more than 60 seconds. If you specify less than 60, the Mender Client will ignore the setting and use 60 seconds instead.
+**Values below 60.** 
+If you specify less than 60, inventory and update check retries use that value as a fixed interval, without backoff. Deployment status reports use 60 seconds instead.
 
 **Exponential backoff.**
 The algorithm starts with 60 seconds between retries. After three failures, the interval doubles for the next three attempts, and so on, until reaching  `RetryPollIntervalSeconds`. From there, the interval won't be increased further and it will keep retrying until the total number of attempts (as set by [RetryPollCount](#retrypollcount)) is reached.

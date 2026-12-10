@@ -508,9 +508,9 @@ You can return your kernel back to normal again:
 
 <!--AUTOVERSION: "vmlinuz-%"/ignore-->
 ``` bash
-mkdir /mnt/inactive-partition
+mkdir -p /mnt/inactive-partition
 mount /dev/nvme0n1p2 /mnt/inactive-partition
-mv /mnt/inactive-partition/boot/vmlinuz-5.13.0-35-generic /mnt/inactive-partition/boot/vmlinuz-5.13.0-35-generic.backup
+mv /mnt/inactive-partition/boot/vmlinuz-5.13.0-35-generic.backup /mnt/inactive-partition/boot/vmlinuz-5.13.0-35-generic
 umount /mnt/inactive-partition
 ```
 
