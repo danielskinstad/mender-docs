@@ -166,9 +166,9 @@ The sequence diagram below describes the authentication of a Device using `mende
 
 1. The user first provisions the device with the crypto material: public CA certificate, client certificate and client private key.
 2. The device sends the authorization request to the `mender-gateway` authenticating the request with the client TLS certificate.
-3. The ambassador verifies the device's certificate is signed by the CA certificate, and pre-authorizes the device to the Device Authentication service.
+3. The `mender-gateway` verifies the device's certificate is signed by the CA certificate, and pre-authorizes the device to the Device Authentication service.
 4. At this point, the authentication request is forwarded to the Device Authentication service.
-5. The Device Authentication service returns a valid authentication token, which the mTLS ambassador forwards to the Device.
+5. The Device Authentication service returns a valid authentication token, which the `mender-gateway` forwards to the Device.
 
 | ![Client certificate authentication](mtls.png) |
 |:--:|

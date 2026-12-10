@@ -27,7 +27,7 @@ used by the UI and Server-side API for identification purposes.
 Mender Artifact. It could be a rootfs image, package, container, or other. See
 the documentation on [Artifact](../03.Artifact/docs.md) for more information.
 
-* _Authentication Set_ - A combination of an identity and public key for a
+* _Authentication Set_ - A combination of an identity, public key and device tier for a
 device, determining if a given device can check for- and apply software updates
 from the Mender Server. A given device identity can have multiple Authentication
 sets and each can be in one of the following states:

@@ -8,7 +8,6 @@ taxonomy:
 The Mender Client supports multiple ways to customize the update process:
 
 * [State scripts](#state-scripts)
-* [Synchronized updates](#synchronized-updates)
 
 ## State scripts
 
